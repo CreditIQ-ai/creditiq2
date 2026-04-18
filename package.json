@@ -1,0 +1,8 @@
+{
+  "name": "creditiq",
+  "version": "1.0.0",
+  "description": "AI-powered SME credit scoring platform",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0"
+  }
+}

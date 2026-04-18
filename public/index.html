@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CreditIQ — AI Credit Intelligence for SMEs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">Credit<span>IQ</span></div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="go('home')">Home</button>
+    <button class="nav-btn" onclick="go('scorer')">Score SME</button>
+    <button class="nav-btn" onclick="go('dashboard')">Dashboard</button>
+    <button class="nav-btn cta" onclick="go('scorer')">Run Report</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <h1>Credit intelligence for<br><span>businesses banks ignore</span></h1>
+    <p>AI-powered credit score on any SME in 10 seconds. Alternative data. Explainable results. Built for Indian lenders.</p>
+    <div class="hero-btns">
+      <button class="btn btn-white" onclick="go('scorer')">Run a free credit report</button>
+      <button class="btn btn-primary" onclick="go('dashboard')">View dashboard</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="val">₹5T</div><div class="lbl">Global SME credit gap</div></div>
+    <div class="stat"><div class="val">59%</div><div class="lbl">SMEs denied full funding</div></div>
+    <div class="stat"><div class="val">10s</div><div class="lbl">To generate a score</div></div>
+  </div>
+  <div class="main">
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <h3>Enter SME data</h3>
+        <p>Revenue, GST status, industry, years in business and loan amount.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <h3>AI analyses signals</h3>
+        <p>Cash flow, compliance history, reputation and business stability.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <h3>Get full report</h3>
+        <p>Score, grade, max loan, interest rate, strengths and risk factors.</p>
+      </div>
+    </div>
+    <div class="cta-banner">
+      <div>
+        <h3>Ready to score your first SME?</h3>
+        <p>Free to use. No signup required. Results in seconds.</p>
+      </div>
+      <button class="btn btn-primary" onclick="go('scorer')">Start scoring →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCORER -->
+<div id="page-scorer" class="page">
+  <div class="main two-col" style="margin-top:1.5rem;">
+
+    <div class="card">
+      <div class="card-label">Business profile</div>
+      <div class="grid-2">
+        <div class="field full">
+          <label>Business name</label>
+          <input id="f-name" type="text" placeholder="e.g. Mehta Textiles Pvt Ltd"/>
+        </div>
+        <div class="field">
+          <label>Industry</label>
+          <select id="f-industry">
+            <option value="">Select industry</option>
+            <option>Textile / Garments</option>
+            <option>Chemical / Pharma</option>
+            <option>Retail / Trading</option>
+            <option>Manufacturing</option>
+            <option>Food & Beverage</option>
+            <option>IT / Services</option>
+            <option>Construction</option>
+            <option>Agriculture</option>
+            <option>Transport / Logistics</option>
+            <option>Healthcare</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Years in business</label>
+          <input id="f-years" type="number" placeholder="e.g. 5" min="0"/>
+        </div>
+        <div class="field">
+          <label>Monthly revenue (₹)</label>
+          <input id="f-revenue" type="number" placeholder="e.g. 800000" min="0"/>
+        </div>
+        <div class="field">
+          <label>Monthly expenses (₹)</label>
+          <input id="f-expenses" type="number" placeholder="e.g. 550000" min="0"/>
+        </div>
+        <div class="field">
+          <label>Existing loans</label>
+          <select id="f-loans">
+            <option value="none">No existing loans</option>
+            <option value="1">1 active loan</option>
+            <option value="2+">2 or more loans</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>GST compliance</label>
+          <select id="f-gst">
+            <option value="yes">Always on time</option>
+            <option value="sometimes">Sometimes delayed</option>
+            <option value="no">Not filing / N/A</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Customer rating</label>
+          <select id="f-rating">
+            <option value="5">4.5 – 5.0 stars</option>
+            <option value="4">3.5 – 4.4 stars</option>
+            <option value="3">2.5 – 3.4 stars</option>
+            <option value="low">Below 2.5 stars</option>
+            <option value="none">No online presence</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Loan amount requested (₹)</label>
+          <input id="f-loan" type="number" placeholder="e.g. 3000000" min="0"/>
+        </div>
+      </div>
+      <button class="submit-btn" id="score-btn" onclick="runScore()">Generate AI Credit Report</button>
+    </div>
+
+    <div>
+      <div id="s-placeholder" class="card state show">
+        <div class="placeholder-box">
+          <div class="placeholder-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <h3 style="margin-bottom:8px;">Your report will appear here</h3>
+          <p style="font-size:13px;max-width:240px;margin:0 auto;">Fill in the business details and click Generate AI Credit Report.</p>
+        </div>
+      </div>
+
+      <div id="s-loading" class="card state">
+        <div class="loader"><span></span><span></span><span></span></div>
+        <p style="text-align:center;font-size:13px;padding-bottom:1.5rem;color:var(--muted);">AI is analysing credit profile…</p>
+      </div>
+
+      <div id="s-result" class="card state">
+        <div class="card-label">Credit assessment report</div>
+        <div class="score-top">
+          <div class="score-circle" id="r-circle">
+            <span class="num" id="r-score">—</span>
+            <span class="grade" id="r-grade">—</span>
+          </div>
+          <div>
+            <div class="verdict-pill" id="r-verdict">—</div>
+            <div class="score-meta">
+              Max loan: <strong id="r-maxloan">—</strong><br/>
+              Rate band: <strong id="r-rate">—</strong>
+            </div>
+          </div>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span class="bar-lbl">Cash flow</span><div class="bar-track"><div class="bar-fill" id="b-cash"></div></div><span class="bar-num" id="n-cash">0</span></div>
+          <div class="bar-row"><span class="bar-lbl">GST compliance</span><div class="bar-track"><div class="bar-fill" id="b-comp"></div></div><span class="bar-num" id="n-comp">0</span></div>
+          <div class="bar-row"><span class="bar-lbl">Reputation</span><div class="bar-track"><div class="bar-fill" id="b-rep"></div></div><span class="bar-num" id="n-rep">0</span></div>
+          <div class="bar-row"><span class="bar-lbl">Stability</span><div class="bar-track"><div class="bar-fill" id="b-stab"></div></div><span class="bar-num" id="n-stab">0</span></div>
+        </div>
+        <div class="sr-grid">
+          <div class="sr-box s"><div class="sr-title">Strengths</div><div id="r-str"></div></div>
+          <div class="sr-box r"><div class="sr-title">Risk factors</div><div id="r-risk"></div></div>
+        </div>
+        <div class="summary" id="r-summary"></div>
+        <div class="result-btns">
+          <button class="btn btn-ghost" style="flex:1;font-size:13px;" onclick="clearScore()">New report</button>
+          <button class="btn btn-primary" style="flex:1;font-size:13px;" onclick="go('dashboard')">View dashboard</button>
+        </div>
+      </div>
+
+      <div id="s-error" class="card state">
+        <div class="error-box" id="r-error">Something went wrong.</div>
+        <button class="btn btn-ghost" style="font-size:13px;" onclick="clearScore()">Try again</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <div class="main" style="margin-top:1.5rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px;">
+      <h2 style="font-size:18px;font-weight:700;">Lender dashboard</h2>
+      <button class="btn btn-primary" onclick="go('scorer')">+ New report</button>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="mv">47</div><div class="ml">Total reports</div><div class="md">↑ 12 this month</div></div>
+      <div class="metric"><div class="mv" style="color:var(--green);">31</div><div class="ml">Approved</div><div class="md">66% approval rate</div></div>
+      <div class="metric"><div class="mv" style="color:var(--amber);">9</div><div class="ml">Under review</div></div>
+      <div class="metric"><div class="mv" style="color:var(--red);">7</div><div class="ml">Rejected</div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-label">Score distribution</div>
+        <div class="bar-chart">
+          <div class="bc-col"><div class="bc-bar" style="height:20px;background:var(--red);"></div><div class="bc-lbl">300–450</div></div>
+          <div class="bc-col"><div class="bc-bar" style="height:35px;background:var(--amber);"></div><div class="bc-lbl">451–550</div></div>
+          <div class="bc-col"><div class="bc-bar" style="height:58px;background:var(--amber);"></div><div class="bc-lbl">551–650</div></div>
+          <div class="bc-col"><div class="bc-bar" style="height:88px;background:var(--green);"></div><div class="bc-lbl">651–750</div></div>
+          <div class="bc-col"><div class="bc-bar" style="height:70px;background:var(--green);"></div><div class="bc-lbl">751–850</div></div>
+        </div>
+        <div class="card-label" style="margin-top:1.25rem;">Industry breakdown</div>
+        ${[['Textile / Garments','18 reports',38],['Retail / Trading','12 reports',26],['Manufacturing','9 reports',19],['Chemical / Pharma','8 reports',17]].map(([n,c,p])=>`
+        <div style="margin-bottom:9px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>${n}</span><span style="color:var(--muted);">${c}</span></div>
+          <div style="height:5px;background:var(--surface);border-radius:3px;overflow:hidden;"><div style="height:100%;width:${p}%;background:var(--teal);border-radius:3px;"></div></div>
+        </div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="card-label">Recent reports</div>
+        <table class="reports-table">
+          <thead><tr><th>Business</th><th>Industry</th><th>Score</th><th>Verdict</th></tr></thead>
+          <tbody>
+            ${[
+              ['MT','#E1F5EE','#085041','Mehta Textiles','Surat · 6 yrs','Textile','742','#E1F5EE','#085041','Approved'],
+              ['SP','#E6F1FB','#0C447C','Sharma Plastics','Vapi · 3 yrs','Mfg.','618','#FAEEDA','#633806','Review'],
+              ['RK','#E1F5EE','#085041','Raj Kirana','Vapi · 9 yrs','Retail','791','#E1F5EE','#085041','Approved'],
+              ['AE','#FCEBEB','#791F1F','Apex Exports','Surat · 1 yr','Trading','412','#FCEBEB','#791F1F','Rejected'],
+              ['VF','#E6F1FB','#0C447C','Vasant Foods','Navsari · 4 yrs','F&B','655','#E1F5EE','#085041','Approved'],
+            ].map(([i,ibg,itc,n,s,ind,sc,sbg,stc,v])=>`
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="background:${ibg};color:${itc};">${i}</div><div><div style="font-weight:600;">${n}</div><div style="font-size:11px;color:var(--hint);">${s}</div></div></div></td>
+              <td style="color:var(--muted);">${ind}</td>
+              <td><span class="pill" style="background:${sbg};color:${stc};">${sc}</span></td>
+              <td><span class="pill" style="background:${sbg};color:${stc};">${v}</span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">CreditIQ &copy; 2026 &nbsp;·&nbsp; AI-powered SME credit intelligence &nbsp;·&nbsp; Built in Vapi, Gujarat</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
