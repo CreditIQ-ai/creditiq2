@@ -68,7 +68,7 @@ Return exactly this structure:
     }
   });
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY2;
 
   const options = {
     hostname: "generativelanguage.googleapis.com",
@@ -104,8 +104,14 @@ Return exactly this structure:
       };
     }
 
-    const clean = text.replace(/```json|```/g, "").trim();
-    const scored = JSON.parse(clean);
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+if (!jsonMatch) {
+  return {
+    statusCode: 500,
+    body: JSON.stringify({ error: "Could not extract JSON from AI response" })
+  };
+}
+const scored = JSON.parse(jsonMatch[0]);
 
     return {
       statusCode: 200,
